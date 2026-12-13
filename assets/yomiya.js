@@ -1,7 +1,6 @@
 (() => {
   const pet = document.createElement('div');
   pet.className = 'yomiya';
-  pet.textContent = 'Yomiya';
   pet.setAttribute('aria-hidden', 'true');
   document.body.append(pet);
 
