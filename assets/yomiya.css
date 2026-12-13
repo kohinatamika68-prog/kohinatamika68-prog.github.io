@@ -1,10 +1,9 @@
 .yomiya {
-  --size: clamp(96px, 9.6vw, 132px);
+  --size: clamp(192px, 19.2vw, 264px);
   position: fixed;
   z-index: 10;
-  left: calc(8px + (100% - var(--size) - 16px) * var(--position));
-  bottom: env(safe-area-inset-bottom, 0px);
-  width: var(--size);
+  inset: 0 auto auto 0;
+  width: min(var(--size), 90vw, 60vh);
   aspect-ratio: 1;
   pointer-events: none;
   user-select: none;
@@ -19,9 +18,11 @@
 .yomiya[data-face="1"]::before { background-position: 93% 0; }
 .yomiya[data-face="2"]::before { background-position: 5% 100%; }
 .yomiya[data-face="3"]::before { background-position: 93% 100%; }
-.yomiya.walking {
-  transition: left var(--travel) linear;
+@media(min-width:741px) and (max-height:820px){
+  .yomiya{--size:176px}
 }
+.yomiya[data-state="drag"]::before { transform:rotate(-6deg); }
+body.dragging-pet,body.dragging-pet * {cursor:grabbing!important;user-select:none}
 .yomiya.walking::before {
   background-image: url("cr17.webp");
   transform: scaleX(var(--facing));

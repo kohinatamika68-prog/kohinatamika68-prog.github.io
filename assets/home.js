@@ -34,10 +34,6 @@ for (const el of labels) el.dataset.zh = el.textContent;
 let english = document.documentElement.lang === 'en';
 let expanded = false;
 const dialog = $('dialog');
-new ResizeObserver(()=>{
-  const aside = $('aside');
-  document.body.style.setProperty('--profile-bottom', (aside.offsetTop+aside.offsetHeight)+'px');
-}).observe($('aside'));
 function item([file,zh,en], i){
   const title = english ? en : zh;
   const button = document.createElement('button');
@@ -64,6 +60,7 @@ function highlight(){
 function render(){
   document.documentElement.lang = english?'en':'zh-CN';
   $('#lang').textContent = english?'中文':'EN';
+  $('#pet').setAttribute('aria-label',english?'Show mascot':'显示桌宠');
   for (const el of labels) el.textContent = english?el.dataset.en:el.dataset.zh;
   const name = $('h1').textContent;
   $('#footer-name').textContent = name;
@@ -79,8 +76,6 @@ function render(){
 }
 $('#lang').onclick = ()=>{english=!english;render()};
 $('#more').onclick = ()=>{expanded=!expanded;papers()};
-$('#pet').setAttribute('aria-pressed','true');
-$('#pet').onclick = ()=>$('#pet').setAttribute('aria-pressed',!document.body.classList.toggle('quiet'));
 dialog.onclick = e=>{if(e.target===dialog) dialog.close()};
 window.addEventListener('scroll',highlight,{passive:true});
 render();
